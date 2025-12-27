@@ -20,7 +20,17 @@ export default {
       contentF: ({ referenceInstance }) => referenceInstance.SeriesDescription,
     },
   ],
-  'viewportOverlay.topRight': [],
+  'viewportOverlay.topRight': [
+    {
+      id: 'OHIFVersion',
+      inheritsFrom: 'ohif.overlayItem',
+      label: '',
+      title: 'OHIF Version',
+      contentF: () => {
+        return process.env.OHIF_VERSION || '';
+      },
+    },
+  ],
   'viewportOverlay.bottomLeft': [
     {
       id: 'WindowLevel',
