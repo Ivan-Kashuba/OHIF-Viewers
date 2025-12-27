@@ -242,6 +242,7 @@ export const toolbarSections = {
   [TOOLBAR_SECTIONS.viewportActionMenu.bottomLeft]: ['windowLevelMenu'],
 
   MeasurementTools: [
+    'Angle',
     'Length',
     'Bidirectional',
     'ArrowAnnotate',
@@ -264,7 +265,6 @@ export const toolbarSections = {
     'invert',
     'Probe',
     'Cine',
-    'Angle',
     'CobbAngle',
     'Magnify',
     'CalibrationLine',

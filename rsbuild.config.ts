@@ -17,6 +17,8 @@ const PUBLIC_URL = process.env.PUBLIC_URL || '/';
 const NODE_ENV = process.env.NODE_ENV;
 const BUILD_NUM = process.env.CIRCLE_BUILD_NUM || '0';
 const VERSION_NUMBER = fs.readFileSync(path.join(__dirname, './version.txt'), 'utf8') || '';
+const packageJsonPath = path.join(__dirname, './platform/app/package.json');
+const OHIF_VERSION = JSON.parse(fs.readFileSync(packageJsonPath, 'utf8')).version;
 const COMMIT_HASH = fs.readFileSync(path.join(__dirname, './commit.txt'), 'utf8') || '';
 const PROXY_TARGET = process.env.PROXY_TARGET;
 const PROXY_DOMAIN = process.env.PROXY_DOMAIN;
@@ -39,6 +41,7 @@ export default defineConfig({
       'process.env.PUBLIC_URL': JSON.stringify(process.env.PUBLIC_URL || '/'),
       'process.env.BUILD_NUM': JSON.stringify(BUILD_NUM),
       'process.env.VERSION_NUMBER': JSON.stringify(VERSION_NUMBER),
+      'process.env.OHIF_VERSION': JSON.stringify(OHIF_VERSION),
       'process.env.COMMIT_HASH': JSON.stringify(COMMIT_HASH),
       'process.env.USE_LOCIZE': JSON.stringify(process.env.USE_LOCIZE || ''),
       'process.env.LOCIZE_PROJECTID': JSON.stringify(process.env.LOCIZE_PROJECTID || ''),
